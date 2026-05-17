@@ -1,281 +1,233 @@
-#  DeepResearch AI Copilot
+# 🔬 DeepResearch AI Copilot
 
-## Overview
-DeepResearch AI Copilot is a full-stack **LLM-powered Agentic AI research system** that transforms a broad user query into structured research through a **Planner → Researcher → Reviewer** pipeline.
+[![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Streamlit](https://img.shields.io/badge/Frontend-Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Anthropic Claude](https://img.shields.io/badge/LLM-Anthropic%20Claude-D97706?style=flat-square)](https://www.anthropic.com/)
+[![Tavily](https://img.shields.io/badge/Search-Tavily-2563EB?style=flat-square)](https://tavily.com/)
+[![Pydantic](https://img.shields.io/badge/Validation-Pydantic-E11D48?style=flat-square&logo=pydantic&logoColor=white)](https://docs.pydantic.dev/)
 
-It demonstrates:
-- Prompt Engineering
-- Agentic AI Workflows
-- Human-in-the-Loop Review
-- FastAPI Backend Development
-- Streamlit Frontend Engineering
-- API Orchestration
-- Structured Research Pipelines
+DeepResearch AI Copilot is a production-grade, full-stack, LLM-powered **Agentic AI research system**. It transforms broad, open-ended user queries into high-density, structured research intelligence through an automated, multi-stage **Planner → Researcher → Reviewer** pipeline featuring explicit Human-in-the-Loop (HITL) checkpoints.
 
 ---
 
-# How It Works
+## 🎯 Architectural Overview & Core Workflows
 
-## Step 1 — Query Input
-User enters a broad research problem.
+Traditional AI workflows suffer from single-turn hallucinations or shallow retrieval layers. This engine mitigates this by breaking down a high-level research goal into a deterministic, state-managed execution loop:
 
-### Example:
-**“Find AI startups and research papers in climate tech”**
+```mermaid
+graph LR
+    A[User Query] --> B[Planner Agent<br/>Decomposed Sub-questions]
+    B --> C[Researcher Agent<br/>Targeted Web Crawling]
+    C --> D[Reviewer Agent<br/>Quality Audit & Scoring]
+    D --> E[Final Synthesis<br/>Structured Report]
+    
+    style A fill:#E8F4F8,stroke:#2C3E50,stroke-width:2px,color:#000
+    style B fill:#D5E8D4,stroke:#2C3E50,stroke-width:2px,color:#000
+    style C fill:#FFF2CC,stroke:#2C3E50,stroke-width:2px,color:#000
+    style D fill:#F8CECC,stroke:#2C3E50,stroke-width:2px,color:#000
+    style E fill:#E1D5E7,stroke:#2C3E50,stroke-width:3px,color:#000
+```
 
----
+### 🔄 Multi-Stage Pipeline Breakdown
 
-## Step 2 — Planner Agent
-Claude parses the query into focused sub-questions.
+### 📋 Step 1 — Query Ingestion
+The user inputs an abstract research prompt.
+* **Example:** *“Find AI startups and research papers in climate tech targeting carbon capture tracking.”*
 
-### Output:
-- Structured sub-questions
-- Focus areas
-- Session ID
+### 🧠 Step 2 — Planner Agent
+Driven by Anthropic Claude via structured system prompts.
+* **Responsibilities:** Instruction prompting, query decomposition, boundary conditioning, and multi-variable session creation.
+* **Output:** A strict schema payload featuring an generated `session_id`, scope definitions, and isolated sub-questions.
 
----
+### 🔍 Step 3 — Researcher Agent
+Orchestrates parallel asynchronous lookups against deep web indices via specialized APIs.
+* **Responsibilities:** Context retrieval chunking, source verification, mapping provenance tracking data, and raw data extraction.
+* **Output:** Deeply cited answer matrices corresponding to individual question slices.
 
-## Step 3 — Researcher Agent
-Tavily + external retrieval gathers grounded research for each sub-question.
-
-### Output:
-- Research findings
-- Sources
-- Synthesized answers
-
----
-
-## Step 4 — Reviewer Agent
-Claude reviews quality, strengths, gaps, and recommendation.
-
-### Output:
-- Quality Score
-- Strengths
-- Gaps
-- Final Recommendation
-
----
-
-# Pipeline Architecture
-
-```txt
-User Query
-   ↓
-Streamlit Frontend
-   ↓
-FastAPI Backend
-   ↓
-Planner Agent (Claude)
-   ↓
-Sub-question Decomposition
-   ↓
-Researcher Agent (Tavily/Web)
-   ↓
-Structured Research Results
-   ↓
-Reviewer Agent (Claude)
-   ↓
-Final Report
-````
-
----
-# Tech Stack
-
-## Frontend
-
-* Streamlit
-
-## Backend
-
-* FastAPI
-* Uvicorn
-
-
-## LLM
-
-* Anthropic Claude
-
-## Research / Retrieval
-
-* Tavily API
-
-## Validation
-
-* Pydantic
-
-## Utilities
-
-* Requests
-* Python-dotenv
+### ⚖️ Step 4 — Reviewer Agent
+Acts as an isolated automated audit layer evaluating data freshness, completeness, and context gaps.
+* **Responsibilities:** Automated gap analysis, quantitative scoring metrics generation, and alignment validation against the primary session plan.
+* **Output:** Final Numerical Quality Score, comprehensive evaluation summaries, and ready state validation status.
 
 ---
 
-## Key Skills Learned
+## 🏗️ System Architecture & Data Flow
 
-* Prompt Engineering
-* System Prompt Design
-* Agentic AI Workflow Building
-* LLM API Integration
-* FastAPI Endpoint Design
-* REST API Development
-* Streamlit Dashboard Development
-* Human-in-the-Loop Systems
-* JSON Parsing & Validation
-* Session Management
-* Debugging Full-Stack AI Systems
+```text
+       [ User Query ]
+             │
+             ▼
+    ┌─────────────────┐
+    │  Streamlit UI   │ ◄─── (Human-in-the-Loop Reviews & Approvals)
+    └────────┬────────┘
+             │ HTTP REST
+             ▼
+    ┌─────────────────┐
+    │ FastAPI Backend │
+    └────────┬────────┘
+             │
+             ├─► [1] Planner Agent (Claude) ──► Generates Sub-Questions (JSON)
+             │
+             ├─► [2] Researcher Agent       ──► Web Retrieval & Tool Chaining (Tavily)
+             │
+             └─► [3] Reviewer Agent (Claude)──► Performs Gap Analysis & Quality Audit
+             │
+             ▼
+   [ Final Structured Report ]
+
+```
 
 ---
 
-## Project Structure
+## 💻 Tech Stack & Dependencies
 
-```txt
+* **Frontend Framework:** `Streamlit` — Build modular interface layouts, state-management components, and intervention hooks.
+* **API Ingress Routing:** `FastAPI` + `Uvicorn` — Async-capable HTTP server featuring structural endpoint exceptions, type hinting, and rapid response cycles.
+* **Data Validation Scaffolding:** `Pydantic` — Runtime parsing protocols enforcing schema-compliance structures on incoming requests and structured LLM JSON outputs.
+* **Foundation Reasoning Models:** `Anthropic Claude API` — Drives the system planning layer, synthesizes scattered texts, and analyzes output validity.
+* **Search Augmentation Engine:** `Tavily API` — Purpose-built crawler interface engineered for native LLM pipeline integration.
+
+---
+
+## 📂 Project Directory Structure
+
+```text
 deepresearch-copilot/
 │
 ├── backend/
-│   ├── main.py
-│   ├── planner.py
-│   ├── researcher.py
-│   ├── reviewer.py
-│   ├── schemas.py
-│   ├── utils.py
-│   ├── requirements.txt
-│   └── .env
+│   ├── main.py          # FastAPI application server entrypoint, initialization, and routing
+│   ├── planner.py       # Planner Agent logic, prompt design patterns, and context compilation
+│   ├── researcher.py    # Researcher Agent interaction hooks, tool chaining, and search logic
+│   ├── reviewer.py      # Reviewer Agent code verification metrics and audit processing loops
+│   ├── schemas.py       # Ingress/Egress data validation structures using Pydantic models
+│   ├── utils.py         # System helper modules (logging components, token parsers, state utilities)
+│   ├── requirements.txt # Rigidly pinned backend environment package versions
+│   └── .env             # Dynamic environment boundary configurations (Git-ignored)
 │
 ├── frontend/
-│   └── app.py
+│   └── app.py           # Reactive UI layout structure, state configuration, and consumer loops
 │
-└── README.md
+└── README.md            # Master system architecture layout and infrastructure guide
+
 ```
 
 ---
 
-#  API Endpoints
+## 📌 Production API Endpoints
 
-## `POST /research/plan`
+### 1. Initialize System Scope
 
-Generate structured research plan
+* **Route:** `POST /research/plan`
+* **Purpose:** Processes a raw, unstructured research prompt and decomposes it into target data slices.
 
-## `POST /research/{session_id}/execute`
+### 2. Trigger Targeted Crawlers
 
-Execute deep research
+* **Route:** `POST /research/{session_id}/execute`
+* **Purpose:** Runs deep indexing queries for each question component using automated search loops.
 
-## `POST /research/{session_id}/review`
+### 3. Evaluate Output Quality
 
-Run final review
-
----
-
-#  requirements.txt
-
-```txt
-fastapi==0.111.0
-uvicorn==0.29.0
-streamlit==1.35.0
-pydantic==2.7.0
-anthropic==0.28.0
-tavily-python==0.3.3
-python-dotenv==1.0.1
-requests==2.31.0
-httpx==0.27.0
-```
+* **Route:** `POST /research/{session_id}/review`
+* **Purpose:** Audits response payload strings against accuracy parameters and marks processing flags complete.
 
 ---
 
-# Setup & Run
+## 🛠️ Step-by-Step Setup & Execution
 
-## Clone Repository
+### 1. Clone & Navigate
 
 ```bash
 git clone <your-repo-link>
 cd deepresearch-copilot
+
 ```
 
-## Create Virtual Environment
+### 2. Environment Virtualization
 
 ```bash
+# Initialize Environment
 python -m venv venv
-```
 
-## Activate Virtual Environment
-
-### Windows:
-
-```bash
+# Windows Deployment:
 .\venv\Scripts\activate
-```
 
-### Mac/Linux:
-
-```bash
+# Unix/macOS Deployment:
 source venv/bin/activate
+
 ```
 
----
-
-## Install Dependencies
+### 3. Ingest Package Manifest
 
 ```bash
 pip install -r backend/requirements.txt
+
 ```
 
----
+### 4. Configuration Layer Management
 
-## Add API Keys
-
-Create `backend/.env`
+Construct a local `.env` payload inside the root of your `/backend` workspace:
 
 ```env
-ANTHROPIC_API_KEY=your_key_here
-TAVILY_API_KEY=your_key_here
+ANTHROPIC_API_KEY=your_production_anthropic_key_here
+TAVILY_API_KEY=your_production_tavily_key_here
+
 ```
 
----
+> 🔐 **Security Invariant Notice:** The `.env` template context is explicitly blacklisted within the `.gitignore` setup layer to protect cloud limits and private access vectors.
 
-## Run Backend
+### 5. Launch Infrastructure Workspaces
+
+Run the backend web workers inside the primary terminal window:
 
 ```bash
 cd backend
 uvicorn main:app --reload
+
 ```
 
----
-
-## Run Frontend
-
-Open new terminal:
+Spawn the client management dashboard in a secondary instance:
 
 ```bash
 cd frontend
 streamlit run app.py
+
 ```
 
 ---
 
-# Demo
+## 🎥 Workspace Demo & User Experience
 
-Add your UI walkthrough video link here:
-**Google Drive / YouTube Demo**
+Explore the dynamic telemetry panels and Human-in-the-Loop review steps by checking out the walkthrough:
 
----
-
-# Security
-
-API keys are stored locally in `.env` and excluded from GitHub for security and cost protection.
+👉 **[Watch the DeepResearch AI Copilot Demo Walkthrough Video Here](https://drive.google.com/file/d/179qWB-Je8kb1FRQOIKz2s5jCk18M65gg/view)**
 
 ---
 
-# Future Improvements
+## 📈 Future System Extensions
 
-* Multi-LLM Orchestration
-* RAG + Vector Database
-* Citation Ranking
-* Exportable PDF Reports
-* Startup Intelligence Layer
+* [ ] **Cross-Model Synthesis Panels:** Orchestrate simultaneous evaluations between Claude, GPT-4o, and Gemini models.
+* [ ] **State Persistence Layers:** Implement long-term vector database storage architectures (e.g., Pinecone or ChromaDB) to power historical RAG memory structures.
+* [ ] **Algorithmic Citation Ranking:** Add automated relevance scoring matrices to source lookups.
+* [ ] **Document Compilers:** Build structural multi-format print engines (e.g., PDF generation pipelines).
 
 ---
 
-# Author
+## 👨‍💻 Author Profile
 
 **Karan Mori**
+*AI/ML Engineer | Agentic AI Systems Architect *
+
+---
+
+## 🛠️ Applied Engineering Competencies Showcased
+
+| Domain Area | Technical Implementation Metric |
+| --- | --- |
+| **Agentic AI Workflows** | Successfully decoupled systemic logic into isolated roles executing clear tasks within independent processing stages. |
+| **Structured Output Paradigms** | Eliminated JSON syntax failures and data drift by nesting model loops inside strict validation frameworks. |
+| **Full-Stack Systems Chaining** | Engineered non-blocking asynchronous REST pathways to seamlessly route state data updates to client dashboards. |
+| **Product Engineering & Grounding** | Replaced generalized chat components with a state-aware execution layout optimized for verified industrial lookups. |
 
 ```
+
 ```
